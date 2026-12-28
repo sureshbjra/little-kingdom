@@ -10,15 +10,15 @@ import { Reveal } from "@/components/site/reveal";
 export const metadata: Metadata = { title: "New Admission" };
 
 const steps = [
-  { title: "Fill the form", text: "Fill this online form on your phone, or download the Word application form." },
-  { title: "Send it to the school", text: `Email the filled application form to ${site.email}.` },
+  { title: "Fill the form", text: "Fill this form on your phone. It takes about two minutes." },
+  { title: "Send it on WhatsApp", text: `Tap Send on WhatsApp and it reaches the school office on ${site.mobile}. You can also email the Word form to ${site.email}.` },
   { title: "Talk to the office", text: `Admin office: ${site.phone} or ${site.mobile}.` },
 ];
 
 export default function AdmissionPage() {
   return (
     <>
-      <PageHero eyebrow="Admission" title="Admissions are open" highlight="open" text={`Three simple steps to join ${site.shortName}. Questions? Call the admin office on ${site.phone}.`} photo={slides[0]} />
+      <PageHero eyebrow="Admission" title="Admission open 2026 – 27" highlight="2026 – 27" text={`Three simple steps to join ${site.shortName}. Questions? Call the admin office on ${site.phone}.`} photo={slides[0]} />
       <section className="mx-auto grid max-w-7xl gap-10 px-4 pb-20 sm:px-6 lg:grid-cols-[0.8fr_1.2fr]">
         <div className="space-y-6">
           <ol className="relative space-y-4 before:absolute before:bottom-6 before:left-[1.35rem] before:top-6 before:w-0.5 before:bg-brand-sun/50">

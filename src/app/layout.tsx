@@ -3,6 +3,7 @@ import { Caveat, Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
 import { Header } from "@/components/site/header";
+import { AdmissionBar } from "@/components/site/admission-bar";
 import { Footer } from "@/components/site/footer";
 import { BottomDock } from "@/components/site/bottom-dock";
 import { ScrollProgress } from "@/components/site/scroll-progress";
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${body.variable} ${heading.variable} ${hand.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col pb-[calc(5.5rem+env(safe-area-inset-bottom))] lg:pb-0">
         <ScrollProgress />
+        <AdmissionBar />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

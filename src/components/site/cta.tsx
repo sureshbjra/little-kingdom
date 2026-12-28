@@ -6,8 +6,8 @@ import { applicationForm } from "@/lib/content";
 import { Reveal } from "@/components/site/reveal";
 
 const steps = [
-  { title: "Fill the form", text: "Online on your phone, or download the Word form." },
-  { title: "Send it to the school", text: `Email the filled form to ${site.email}.` },
+  { title: "Fill the form", text: "Fill the online form on your phone." },
+  { title: "Send it on WhatsApp", text: `One tap sends it to the school office on ${site.mobile}.` },
   { title: "Meet the office", text: `Call ${site.phone} or visit us at Asaripallam.` },
 ];
 
