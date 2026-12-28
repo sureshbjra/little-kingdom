@@ -6,9 +6,9 @@ export const lkPage = (path: string) => `https://lkms.in${path}`;
 export const logo = lk("2024/05/cropped-lkms-270x270.png");
 
 export const heroPhoto = {
-  small: lk("2025/09/JES_3441-1024x683.jpg"),
-  large: lk("2025/09/JES_3441-scaled.jpg"),
-  alt: "Little Kingdom Montessori School building, Asaripallam",
+  small: lk("2025/06/JES_6232-1024x683.jpg"),
+  large: lk("2025/06/JES_6232-scaled.jpg"),
+  alt: "Little Kingdom students performing a Bharatanatyam dance on stage",
 };
 
 export const slides = [
