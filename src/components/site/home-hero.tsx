@@ -6,11 +6,13 @@ import { Clock } from "lucide-react";
 
 import { site } from "@/lib/site";
 import { heroPhoto } from "@/lib/content";
+import { Shapes } from "@/components/site/shapes";
 
 // Banner with the Bharatanatyam dance photo from lkms.in.
 export function HomeHero() {
   return (
-    <section className="relative isolate overflow-hidden bg-brand-blue">
+    <section className="relative isolate overflow-hidden bg-gradient-to-br from-brand-blue via-brand-blue to-brand-blue-dark">
+      <Shapes light />
       {/* Photo: on top on phones, the right half on bigger screens. */}
       <div className="relative aspect-[4/3] w-full md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:w-[58%]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -20,7 +22,7 @@ export function HomeHero() {
           sizes="(min-width: 768px) 58vw, 100vw"
           alt={heroPhoto.alt}
           fetchPriority="high"
-          className="size-full object-cover object-[50%_45%]"
+          className="animate-kenburns size-full object-cover object-[50%_45%]"
         />
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-brand-blue to-transparent md:inset-y-0 md:left-0 md:h-auto md:w-40 md:bg-gradient-to-r" />
       </div>
@@ -30,7 +32,7 @@ export function HomeHero() {
           <motion.span initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="inline-block rounded-full bg-brand-sun px-4 py-1.5 text-sm font-semibold text-brand-blue shadow">
             Admissions are open
           </motion.span>
-          <motion.h1 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }} className="font-display text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl">
+          <motion.h1 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }} className="font-display text-4xl font-bold leading-[1.05] text-white sm:text-5xl lg:text-6xl">
             Where every child learns at their own pace
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.16 }} className="text-lg leading-relaxed text-blue-50">

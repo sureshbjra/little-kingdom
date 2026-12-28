@@ -45,7 +45,7 @@ export default function MontessoriPage() {
 
       <section className="bg-brand-blue">
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-14 sm:px-6 md:grid-cols-[0.6fr_1.4fr]">
-          <Photo src={mariaMontessori.portrait} alt="Dr. Maria Montessori" className="aspect-[3/4] bg-white object-contain" />
+          <Photo src={mariaMontessori.portrait} alt="Dr. Maria Montessori" className="aspect-[3/4] bg-white" imgClassName="object-contain" />
           <div className="space-y-3">
             <p className="text-sm font-semibold tracking-[0.12em] text-brand-sun">ABOUT HER</p>
             <h2 className="font-display text-3xl font-bold text-white">Dr. Maria Montessori</h2>

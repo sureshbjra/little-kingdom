@@ -8,7 +8,7 @@ export function Cta() {
         <div aria-hidden="true" className="absolute -right-10 -top-10 size-48 rounded-full bg-white/30" />
         <div className="relative flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between">
           <div>
-            <h2 className="font-display text-3xl font-extrabold text-brand-blue sm:text-4xl">Admissions are open</h2>
+            <h2 className="font-display text-3xl font-bold text-brand-blue sm:text-4xl">Admissions are open</h2>
             <p className="mt-2 text-brand-ink">Apply online in two minutes, or call the school office.</p>
           </div>
           <div className="flex flex-wrap gap-3">
