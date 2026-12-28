@@ -8,7 +8,7 @@ import { classes } from "@/lib/site";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const input =
-  "w-full rounded-2xl border-2 border-brand-blue/15 bg-white px-4 py-3 text-base text-brand-ink outline-none transition focus:border-brand-blue focus:ring-4 focus:ring-brand-blue/15";
+  "w-full rounded-2xl border-2 border-brand-ink/10 bg-paper px-4 py-3 text-base text-brand-ink outline-none transition focus:border-brand-blue focus:ring-4 focus:ring-brand-blue/15";
 
 // Sample only: this design has no server yet, so the form sends nothing.
 // Once the school agrees, it can post to their email or an admission dashboard.
@@ -17,7 +17,7 @@ export function AdmissionForm() {
   const [cls, setCls] = useState(classes[0]);
 
   return (
-    <div className="rounded-[2rem] border border-border bg-muted p-5 shadow-sm sm:p-8">
+    <div className="rounded-[2rem] bg-white p-5 shadow-[0_30px_60px_-35px_rgba(22,32,74,0.4)] ring-1 ring-brand-ink/5 sm:p-8">
       <AnimatePresence mode="wait">
         {sent ? (
           <motion.div key="done" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} className="flex flex-col items-center gap-3 py-12 text-center">
@@ -75,7 +75,7 @@ export function AdmissionForm() {
               <span className="text-sm font-semibold">Anything we should know?</span>
               <textarea rows={3} className={input} placeholder="Optional" />
             </label>
-            <button type="submit" className="min-h-13 rounded-full bg-brand-blue py-4 text-base font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:shadow-lg sm:col-span-2">
+            <button type="submit" className="min-h-14 rounded-full bg-brand-sun py-4 text-lg font-bold text-brand-ink shadow-[0_6px_0_-1px_#d99a12] transition hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none sm:col-span-2">
               Send application
             </button>
             <p className="text-center text-xs text-muted-foreground sm:col-span-2">Sample form for this design. It does not send anything yet.</p>

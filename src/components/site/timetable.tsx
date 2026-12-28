@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 const dayNames: Record<(typeof days)[number], string> = { MON: "Monday", TUE: "Tuesday", WED: "Wednesday", THU: "Thursday", FRI: "Friday" };
 
 // One colour per subject, so each class's week is easy to scan.
-function subjectStyle(raw: string) {
+export function subjectStyle(raw: string) {
   const s = raw.toUpperCase();
   if (s.startsWith("ENGLISH")) return { chip: "bg-blue-100 text-blue-800", dot: "bg-blue-500", Icon: BookOpen };
   if (s.startsWith("MATHS")) return { chip: "bg-orange-100 text-orange-800", dot: "bg-orange-500", Icon: Calculator };

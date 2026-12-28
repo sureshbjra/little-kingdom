@@ -270,3 +270,12 @@ export const about = {
 };
 
 export const applicationForm = lk("2021/05/Application-Form.docx");
+
+// "How does this differ", split into the Montessori side and the other side.
+export const compare = (montessori.find((m) => m.list)?.list ?? []).map((item) => {
+  const [m, o] = item.split(/\s*where as\s*/i);
+  const tidy = (s: string) => s.replace(/^./, (c) => c.toUpperCase()).replace(/\.$/, "");
+  return { montessori: tidy(m), other: tidy(o ?? "") };
+});
+
+export const allAlbums = albumYears.flatMap((y) => y.albums.map((a) => ({ ...a, year: y.year })));

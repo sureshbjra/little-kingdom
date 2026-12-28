@@ -1,45 +1,66 @@
-import { Clock, Mail, MapPin, Navigation, Phone } from "lucide-react";
+"use client";
+
+import { motion } from "motion/react";
+import { Clock, Mail, MapPin, Navigation, Phone, Smartphone } from "lucide-react";
 
 import { site } from "@/lib/site";
 
+const cards = [
+  { icon: Phone, label: "Call the office", value: site.phone, href: site.phoneHref, tone: "bg-brand-sun text-brand-ink" },
+  { icon: Smartphone, label: "Call the mobile", value: site.mobile, href: site.mobileHref, tone: "bg-brand-blue text-white" },
+  { icon: Mail, label: "Send an email", value: site.email, href: `mailto:${site.email}`, tone: "bg-brand-coral text-white" },
+  { icon: Navigation, label: "Get directions", value: "Open in Google Maps", href: site.mapsLink, tone: "bg-brand-mint text-white", external: true },
+];
+
 export function ContactBlock() {
   return (
-    <div className="grid gap-5 lg:grid-cols-[1fr_1.3fr]">
-      <div className="space-y-5 rounded-[2rem] bg-brand-blue p-6 text-white sm:p-8">
-        <h2 className="font-display text-3xl font-bold">Visit us</h2>
-        <Row icon={MapPin} label="Address">{site.address}</Row>
-        <Row icon={Phone} label="Phone">
-          <a href={site.phoneHref} className="underline-offset-4 hover:underline">{site.phone}</a> ·{" "}
-          <a href={site.mobileHref} className="underline-offset-4 hover:underline">{site.mobile}</a>
-        </Row>
-        <Row icon={Mail} label="Email"><a href={`mailto:${site.email}`} className="break-all underline-offset-4 hover:underline">{site.email}</a></Row>
-        <Row icon={Clock} label="Office hours">
-          {site.hours.map((h) => <span key={h.days} className="block">{h.days}: {h.time}</span>)}
-        </Row>
+    <div className="space-y-6">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {cards.map((c, i) => (
+          <motion.a
+            key={c.label}
+            href={c.href}
+            {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.07, type: "spring", stiffness: 120, damping: 18 }}
+            whileHover={{ y: -6, rotate: i % 2 ? 1 : -1 }}
+            className={`flex min-h-44 flex-col justify-between rounded-[2rem] p-6 shadow-sm ${c.tone}`}
+          >
+            <c.icon className="size-8" aria-hidden="true" />
+            <span>
+              <span className="block font-hand text-2xl opacity-80">{c.label}</span>
+              <span className="block break-all font-display text-xl font-medium">{c.value}</span>
+            </span>
+          </motion.a>
+        ))}
       </div>
-      <div className="flex flex-col gap-3">
-        <iframe
-          title="Map to Little Kingdom Montessori School"
-          src={site.mapsEmbed}
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          className="aspect-[4/3] w-full flex-1 rounded-[2rem] border-0 bg-brand-sky lg:aspect-auto lg:min-h-80"
-        />
-        <a href={site.mapsLink} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 self-start rounded-full bg-brand-sun px-6 font-semibold text-brand-ink transition hover:-translate-y-0.5">
-          <Navigation className="size-4" aria-hidden="true" /> Get directions
-        </a>
-      </div>
-    </div>
-  );
-}
-
-function Row({ icon: Icon, label, children }: { icon: typeof MapPin; label: string; children: React.ReactNode }) {
-  return (
-    <div className="flex gap-3">
-      <Icon className="mt-1 size-5 shrink-0 text-brand-sun" aria-hidden="true" />
-      <div>
-        <p className="text-xs font-semibold tracking-[0.12em] text-brand-sun">{label.toUpperCase()}</p>
-        <p className="mt-1 leading-relaxed">{children}</p>
+      <div className="grid gap-4 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="space-y-6 rounded-[2rem] bg-white p-7 shadow-sm ring-1 ring-brand-ink/5">
+          <div className="flex gap-4">
+            <MapPin className="mt-1 size-6 shrink-0 text-brand-coral" aria-hidden="true" />
+            <div>
+              <p className="font-hand text-2xl text-brand-coral">Address</p>
+              <p className="text-lg leading-relaxed text-brand-ink">{site.address}</p>
+            </div>
+          </div>
+          <div className="flex gap-4">
+            <Clock className="mt-1 size-6 shrink-0 text-brand-coral" aria-hidden="true" />
+            <div className="w-full">
+              <p className="font-hand text-2xl text-brand-coral">Office hours</p>
+              <dl className="mt-1 divide-y divide-dashed divide-border">
+                {site.hours.map((h) => (
+                  <div key={h.days} className="flex justify-between gap-4 py-2 text-brand-ink">
+                    <dt className="font-semibold">{h.days}</dt>
+                    <dd>{h.time}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </div>
+        <iframe title="Map to Little Kingdom Montessori School" src={site.mapsEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="aspect-[4/3] w-full rounded-[2rem] border-0 bg-brand-sky shadow-sm lg:aspect-auto lg:min-h-96" />
       </div>
     </div>
   );

@@ -1,14 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Fredoka, Nunito } from "next/font/google";
+import { Caveat, Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
-import { SampleBanner } from "@/components/site/sample-banner";
+import { BottomDock } from "@/components/site/bottom-dock";
 import { ScrollProgress } from "@/components/site/scroll-progress";
 
-const nunito = Nunito({ variable: "--font-body", subsets: ["latin"] });
-const fredoka = Fredoka({ variable: "--font-heading", subsets: ["latin"] });
+const body = Plus_Jakarta_Sans({ variable: "--font-body", subsets: ["latin"] });
+const heading = Fraunces({ variable: "--font-heading", subsets: ["latin"], axes: ["SOFT", "WONK", "opsz"] });
+const hand = Caveat({ variable: "--font-handwriting", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: { default: "Little Kingdom Montessori School, Nagercoil", template: "%s · Little Kingdom Montessori School" },
@@ -17,17 +18,17 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: "#1f3a93", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#fbf6ec", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${nunito.variable} ${fredoka.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">
+    <html lang="en" className={`${body.variable} ${heading.variable} ${hand.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col pb-[calc(5.5rem+env(safe-area-inset-bottom))] lg:pb-0">
         <ScrollProgress />
-        <SampleBanner />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <BottomDock />
       </body>
     </html>
   );

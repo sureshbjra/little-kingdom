@@ -1,39 +1,35 @@
 import type { Metadata } from "next";
 
-import { events2016 } from "@/lib/content";
+import { events2016, slides } from "@/lib/content";
 import { PageHero } from "@/components/site/page-hero";
 import { SectionTitle } from "@/components/site/section-title";
-import { GalleryGrid } from "@/components/site/gallery-grid";
+import { PhotoWall } from "@/components/site/photo-wall";
 import { AlbumGrid } from "@/components/site/album-grid";
-import { Photo } from "@/components/site/photo";
+import { Cta } from "@/components/site/cta";
 
 export const metadata: Metadata = { title: "Photo Gallery" };
+
+const archive = events2016.flatMap((e) => e.photos.map((p, i) => ({ src: p, alt: `${e.title}, photo ${i + 1}` })));
 
 export default function GalleryPage() {
   return (
     <>
-      <PageHero eyebrow="Photo gallery" title="Moments from our kingdom" text="Celebrations, competitions, Literary Association and everyday life at school, year by year." />
-      <section className="mx-auto max-w-6xl space-y-8 px-4 py-16 sm:px-6">
-        <SectionTitle eyebrow="Albums" title="Photo albums by school year" />
-        <AlbumGrid />
+      <PageHero eyebrow="Gallery" title="Moments from our kingdom" highlight="kingdom" text="Celebrations, competitions, Literary Association and everyday life at school. Tap any photo to see it big." photo={slides[4]} />
+      <section className="mx-auto max-w-7xl space-y-10 px-4 pb-16 sm:px-6 sm:pb-24">
+        <SectionTitle eyebrow="Recent photos" title="Tap, then swipe" highlight="swipe" />
+        <PhotoWall photos={slides} />
       </section>
-      <section className="bg-brand-cream">
-        <div className="mx-auto max-w-6xl space-y-8 px-4 py-16 sm:px-6">
-          <SectionTitle eyebrow="Highlights" title="Recent photos" />
-          <GalleryGrid />
+      <section className="bg-paper-deep py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl space-y-10 px-4 sm:px-6">
+          <SectionTitle eyebrow="Albums" title="Photo albums by school year" highlight="school year" />
+          <AlbumGrid />
         </div>
       </section>
-      <section className="mx-auto max-w-6xl space-y-8 px-4 py-16 sm:px-6">
-        <SectionTitle eyebrow="From the archive" title="2016 events" />
-        {events2016.map((e) => (
-          <div key={e.title} className="space-y-4">
-            <h3 className="font-display text-xl font-bold text-brand-blue">{e.title}</h3>
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-              {e.photos.map((p, i) => <Photo key={p} src={p} alt={`${e.title}, photo ${i + 1}`} />)}
-            </div>
-          </div>
-        ))}
+      <section className="mx-auto max-w-7xl space-y-10 px-4 py-16 sm:px-6 sm:py-24">
+        <SectionTitle eyebrow="From the archive" title="2016 photos" />
+        <PhotoWall photos={archive} layout="grid" />
       </section>
+      <Cta />
     </>
   );
 }

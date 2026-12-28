@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 
 import { mariaMontessori, montessori } from "@/lib/content";
 import { PageHero } from "@/components/site/page-hero";
-import { Photo } from "@/components/site/photo";
+import { ArchPhoto } from "@/components/site/arch-photo";
 import { Reveal } from "@/components/site/reveal";
+import { SectionTitle } from "@/components/site/section-title";
+import { TopicNav } from "@/components/site/topic-nav";
+import { CompareToggle } from "@/components/site/compare-toggle";
 import { Cta } from "@/components/site/cta";
 
 export const metadata: Metadata = { title: "Montessori Education" };
@@ -11,45 +14,58 @@ export const metadata: Metadata = { title: "Montessori Education" };
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, "-");
 
 export default function MontessoriPage() {
+  const topics = montessori.map((m) => ({ id: slug(m.title), title: m.title }));
   return (
     <>
-      <PageHero eyebrow="Montessori education" title="The method of Dr. Maria Montessori" text="Its purpose, how the children learn, its effect, sensitive periods, the right age and how it differs from other methods." />
+      <PageHero eyebrow="Montessori" title="The method of Dr. Maria Montessori" highlight="Maria Montessori" text="Its purpose, how the children learn, its effect, sensitive periods, the right age and how it differs from other methods." photo={{ src: montessori[1].image, alt: montessori[1].title }} />
 
-      <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6">
-        <nav aria-label="Topics" className="flex flex-wrap gap-2">
-          {montessori.map((m) => (
-            <a key={m.title} href={`#${slug(m.title)}`} className="inline-flex min-h-11 items-center rounded-full bg-brand-sky px-5 text-sm font-semibold text-brand-blue hover:bg-brand-sun">{m.title}</a>
-          ))}
-        </nav>
-      </section>
-
-      <section className="mx-auto max-w-6xl space-y-16 px-4 py-14 sm:px-6">
-        {montessori.map((m, i) => (
-          <Reveal key={m.title}>
-            <article id={slug(m.title)} className="grid scroll-mt-24 items-start gap-8 md:grid-cols-[0.9fr_1.1fr]">
-              <Photo src={m.image} alt={m.title} className={i % 2 ? "md:order-2" : ""} />
-              <div className="space-y-4">
-                <h2 className="font-display text-3xl font-bold text-brand-blue">{m.title}</h2>
-                {m.paragraphs.map((p) => <p key={p.slice(0, 24)} className="leading-relaxed text-muted-foreground">{p}</p>)}
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-10 sm:px-6 lg:grid-cols-[17rem_1fr]">
+        <aside><TopicNav items={topics} /></aside>
+        <div className="space-y-24 pt-4">
+          {montessori.map((m, i) => (
+            <article key={m.title} id={slug(m.title)} className="grid items-start gap-8 md:grid-cols-[0.75fr_1.25fr]">
+              <Reveal className={i % 2 ? "md:order-2" : ""}>
+                <ArchPhoto src={m.image} alt={m.title} className="mx-auto aspect-[4/5] w-full max-w-xs" />
+              </Reveal>
+              <Reveal className="space-y-5">
+                <p className="font-hand text-2xl text-brand-coral">Idea {i + 1}</p>
+                <h2 className="font-display text-4xl font-medium leading-tight text-brand-ink">{m.title}</h2>
+                <p className="border-l-4 border-brand-sun pl-4 font-display text-xl leading-snug text-brand-blue">{m.summary}</p>
+                {m.paragraphs.map((p) => <p key={p.slice(0, 24)} className="text-[17px] leading-relaxed text-muted-foreground">{p}</p>)}
                 {m.list && (
-                  <ol className="list-decimal space-y-2 pl-5 leading-relaxed text-muted-foreground marker:font-bold marker:text-brand-amber">
-                    {m.list.map((l) => <li key={l.slice(0, 24)}>{l}</li>)}
+                  <ol className="space-y-3">
+                    {m.list.map((l, n) => (
+                      <li key={l.slice(0, 24)} className="flex gap-3 rounded-2xl bg-white p-4 text-[16px] leading-relaxed text-brand-ink shadow-sm ring-1 ring-brand-ink/5">
+                        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand-sun font-bold">{n + 1}</span>
+                        {l}
+                      </li>
+                    ))}
                   </ol>
                 )}
-                {m.closing && <p className="rounded-2xl bg-brand-cream p-4 leading-relaxed text-brand-ink">{m.closing}</p>}
-              </div>
+                {m.closing && <p className="rounded-3xl bg-brand-cream p-6 text-[17px] leading-relaxed text-brand-ink">{m.closing}</p>}
+              </Reveal>
             </article>
-          </Reveal>
-        ))}
+          ))}
+        </div>
+      </div>
+
+      <section className="bg-paper-deep py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-6">
+          <SectionTitle center eyebrow="Flip the switch" title="Montessori or other methods?" highlight="Montessori" />
+          <CompareToggle />
+        </div>
       </section>
 
-      <section className="bg-brand-blue">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-14 sm:px-6 md:grid-cols-[0.6fr_1.4fr]">
-          <Photo src={mariaMontessori.portrait} alt="Dr. Maria Montessori" className="aspect-[3/4] bg-white" imgClassName="object-contain" />
-          <div className="space-y-3">
-            <p className="text-sm font-semibold tracking-[0.12em] text-brand-sun">ABOUT HER</p>
-            <h2 className="font-display text-3xl font-bold text-white">Dr. Maria Montessori</h2>
-            <p className="text-lg leading-relaxed text-blue-100">{mariaMontessori.text}</p>
+      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+        <div className="grid items-center gap-10 overflow-hidden rounded-[2.5rem] bg-brand-blue-dark p-8 text-white sm:p-14 md:grid-cols-[0.6fr_1.4fr]">
+          <div className="arch mx-auto aspect-[3/4] w-full max-w-60 overflow-hidden bg-white">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={mariaMontessori.portrait} alt="Dr. Maria Montessori" loading="lazy" className="size-full object-contain" />
+          </div>
+          <div className="space-y-4">
+            <p className="font-hand text-3xl text-brand-sun">About her</p>
+            <h2 className="font-display text-5xl font-medium">Dr. Maria Montessori</h2>
+            <p className="text-lg leading-relaxed text-white/75">{mariaMontessori.text}</p>
           </div>
         </div>
       </section>
