@@ -23,7 +23,7 @@ export function MontessoriGrid({ dark = false }: { dark?: boolean }) {
                 <Icon className="size-6" aria-hidden="true" />
               </span>
               <h3 className={`mt-4 font-display text-xl font-bold ${dark ? "text-brand-sun" : "text-brand-blue"}`}>{m.title}</h3>
-              <p className={`mt-2 leading-relaxed ${dark ? "text-blue-100" : "text-muted-foreground"}`}>{m.text}</p>
+              <p className={`mt-2 leading-relaxed ${dark ? "text-blue-100" : "text-muted-foreground"}`}>{m.summary}</p>
             </div>
           </Reveal>
         );

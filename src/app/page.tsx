@@ -14,7 +14,7 @@ import { Cta } from "@/components/site/cta";
 const highlights = [
   { icon: GraduationCap, title: "Nursery & Primary", text: "Montessori nursery and Standard I to V." },
   { icon: Heart, title: "St. John Foundation", text: "A school run by a caring trust." },
-  { icon: Clock, title: "Mon–Sat", text: "Office open weekdays and Saturday mornings." },
+  { icon: Clock, title: "Mon–Sat", text: "Mon–Fri 9:30 am – 4:30 pm, Sat 9:30 am – 1 pm." },
   { icon: Phone, title: site.phone, text: "Call the office for admission help." },
 ];
 
@@ -49,10 +49,10 @@ export default function Home() {
 
       <section className="mx-auto max-w-6xl space-y-8 px-4 py-16 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionTitle eyebrow="News & events" title="What's happening at school" />
+          <SectionTitle eyebrow="News & events" title="What's happening at school" text="The latest celebrations and programmes, with photos on the school's albums." />
           <Link href="/events/" className="inline-flex items-center gap-1 font-semibold text-brand-blue">All events <ArrowRight className="size-4" aria-hidden="true" /></Link>
         </div>
-        <EventsList limit={2} />
+        <EventsList limit={4} />
       </section>
 
       <section className="mx-auto max-w-6xl space-y-8 px-4 pb-16 sm:px-6">
@@ -60,12 +60,12 @@ export default function Home() {
           <SectionTitle eyebrow="Gallery" title="Moments from our kingdom" />
           <Link href="/gallery/" className="inline-flex items-center gap-1 font-semibold text-brand-blue">See all photos <ArrowRight className="size-4" aria-hidden="true" /></Link>
         </div>
-        <GalleryGrid limit={6} filters={false} />
+        <GalleryGrid limit={6} />
       </section>
 
       <section className="bg-brand-cream">
         <div className="mx-auto max-w-6xl space-y-8 px-4 py-16 sm:px-6">
-          <SectionTitle eyebrow="Parents speak" title="What our parents say" />
+          <SectionTitle eyebrow="Parents speak" title="What a parent says" />
           <ParentsSpeak />
         </div>
       </section>

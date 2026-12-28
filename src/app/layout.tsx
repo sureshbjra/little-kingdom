@@ -10,8 +10,8 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const baloo = Baloo_2({ variable: "--font-baloo", subsets: ["latin"], weight: ["500", "600", "700", "800"] });
 
 export const metadata: Metadata = {
-  title: { default: "Little Kingdom Montessori School, Nagercoil – Sample design", template: "%s · Little Kingdom (sample design)" },
-  description: "A sample website design for Little Kingdom Montessori School, Asaripallam, Nagercoil, by SB Dev Technologies.",
+  title: { default: "Little Kingdom Montessori School, Nagercoil", template: "%s · Little Kingdom Montessori School" },
+  description: "A preview of a new website design for Little Kingdom Montessori School, Asaripallam, Nagercoil.",
   // A sample for the school to review, so search engines should not list it.
   robots: { index: false, follow: false },
 };

@@ -35,7 +35,7 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 px-4 py-5 text-xs sm:px-6">
           <span>© 2026 {site.name}, {site.place}</span>
-          <span>Sample redesign by SB Dev Technologies</span>
+          <span>Preview design</span>
         </div>
       </div>
     </footer>

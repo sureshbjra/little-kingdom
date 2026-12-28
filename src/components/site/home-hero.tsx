@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 import { Clock } from "lucide-react";
 
 import { site } from "@/lib/site";
-import { PictureSlot } from "@/components/site/picture-slot";
+import { HeroSlider } from "@/components/site/hero-slider";
 
 export function HomeHero() {
   return (
@@ -20,7 +20,7 @@ export function HomeHero() {
             Where every child learns at their own pace
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.16 }} className="max-w-lg text-lg leading-relaxed text-muted-foreground">
-            {site.name}, Asaripallam, {site.place}, follows the method of Dr Maria Montessori: hands-on learning, freedom within limits, and respect for each child.
+            {site.fullName}, Asaripallam, {site.place}, run by the {site.trust}. Admissions are open.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.24 }} className="flex flex-wrap gap-3">
             <Link href="/admission/" className="inline-flex min-h-12 items-center rounded-full bg-brand-blue px-7 font-semibold text-white shadow-md transition hover:-translate-y-0.5">Apply for admission</Link>
@@ -28,7 +28,7 @@ export function HomeHero() {
           </motion.div>
         </div>
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2, duration: 0.6 }} className="relative">
-          <PictureSlot label="Children in class" tone="bg-amber-200 text-amber-900" className="rounded-[2rem]" />
+          <HeroSlider />
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
