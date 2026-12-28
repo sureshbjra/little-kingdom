@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { pageMeta } from "@/lib/seo";
+
 import { albumYears, events2016, slides } from "@/lib/content";
 import { PageHero } from "@/components/site/page-hero";
 import { SectionTitle } from "@/components/site/section-title";
@@ -8,7 +10,7 @@ import { PhotoWall } from "@/components/site/photo-wall";
 import { Reveal } from "@/components/site/reveal";
 import { Cta } from "@/components/site/cta";
 
-export const metadata: Metadata = { title: "Events" };
+export const metadata: Metadata = pageMeta({ title: "Events", description: "Events and celebrations at Little Kingdom Montessori School, Nagercoil: Annual Day, Sports Day, Onam, Christmas, Literary Association and more.", path: "/events/" });
 
 const annual = albumYears.flatMap((y) => y.albums).find((a) => a.video);
 

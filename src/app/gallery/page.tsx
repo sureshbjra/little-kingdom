@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { pageMeta } from "@/lib/seo";
+
 import { events2016, slides } from "@/lib/content";
 import { PageHero } from "@/components/site/page-hero";
 import { SectionTitle } from "@/components/site/section-title";
@@ -7,7 +9,7 @@ import { PhotoWall } from "@/components/site/photo-wall";
 import { AlbumGrid } from "@/components/site/album-grid";
 import { Cta } from "@/components/site/cta";
 
-export const metadata: Metadata = { title: "Photo Gallery" };
+export const metadata: Metadata = pageMeta({ title: "Photo Gallery", description: "Photos and albums from Little Kingdom Montessori School, Asaripallam, Nagercoil, by school year.", path: "/gallery/" });
 
 const archive = events2016.flatMap((e) => e.photos.map((p, i) => ({ src: p, alt: `${e.title}, photo ${i + 1}` })));
 

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+
+import { pageMeta } from "@/lib/seo";
 import { Megaphone } from "lucide-react";
 
 import { slides } from "@/lib/content";
@@ -7,7 +9,7 @@ import { SectionTitle } from "@/components/site/section-title";
 import { Timetable, WeeklyTests } from "@/components/site/timetable";
 import { Cta } from "@/components/site/cta";
 
-export const metadata: Metadata = { title: "Time Table" };
+export const metadata: Metadata = pageMeta({ title: "Time Table", description: "Class time tables for Standard I to V and the weekly test time table at Little Kingdom Montessori School, Asaripallam, Nagercoil.", path: "/time-table/" });
 
 export default function TimeTablePage() {
   return (

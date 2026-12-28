@@ -1,8 +1,12 @@
 import type { MetadataRoute } from "next";
 
+import { INDEXABLE, SITE_URL } from "@/lib/seo";
+
 export const dynamic = "force-static";
 
-// Sample design: keep it out of search results.
 export default function robots(): MetadataRoute.Robots {
-  return { rules: { userAgent: "*", disallow: "/" } };
+  return {
+    rules: { userAgent: "*", ...(INDEXABLE ? { allow: "/" } : { disallow: "/" }) },
+    sitemap: `${SITE_URL}/sitemap.xml`,
+  };
 }

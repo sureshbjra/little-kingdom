@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+
+import { pageMeta } from "@/lib/seo";
 import { Download } from "lucide-react";
 
 import { site } from "@/lib/site";
@@ -7,7 +9,7 @@ import { PageHero } from "@/components/site/page-hero";
 import { AdmissionForm } from "@/components/site/admission-form";
 import { Reveal } from "@/components/site/reveal";
 
-export const metadata: Metadata = { title: "New Admission" };
+export const metadata: Metadata = pageMeta({ title: "New Admission 2026-27", description: "Admission open 2026-27 at Little Kingdom Montessori School, Nagercoil, for Montessori nursery and Standard I to V. Fill the form and send it on WhatsApp.", path: "/admission/" });
 
 const steps = [
   { title: "Fill the form", text: "Fill this form on your phone. It takes about two minutes." },

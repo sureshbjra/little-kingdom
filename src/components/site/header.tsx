@@ -27,13 +27,11 @@ export function Header() {
 
   return (
     <>
-      {/* Info line: the same timings, phone and preview note on every page */}
+      {/* Info line: the same timings and phone on every page */}
       <div className="bg-brand-ink text-[13px] text-white/80">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6">
-          <p className="truncate">
-            <span className="font-semibold text-brand-sun">Design preview</span>
-            <span className="hidden sm:inline"> · the school&apos;s official website is lkms.in</span>
-          </p>
+          <p className="flex items-center gap-1.5 truncate md:hidden"><Clock className="size-3.5 shrink-0 text-brand-sun" aria-hidden="true" />Mon – Fri 9:30 am – 4:30 pm</p>
+          <p className="hidden truncate font-semibold text-brand-sun md:block">{site.fullName}</p>
           <div className="hidden items-center gap-5 md:flex">
             <span className="flex items-center gap-1.5"><Clock className="size-3.5 text-brand-sun" aria-hidden="true" />{site.hours.map((h) => `${h.short} ${h.time}`).join("  ·  ")}</span>
             <a href={site.phoneHref} className="flex items-center gap-1.5 hover:text-white"><Phone className="size-3.5 text-brand-sun" aria-hidden="true" />{site.phone}</a>

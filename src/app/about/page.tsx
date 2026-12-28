@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+
+import { pageMeta } from "@/lib/seo";
 import { Landmark } from "lucide-react";
 
 import { site } from "@/lib/site";
@@ -12,7 +14,7 @@ import { ParentLetter } from "@/components/site/parent-letter";
 import { ScrollQuote } from "@/components/site/scroll-quote";
 import { Cta } from "@/components/site/cta";
 
-export const metadata: Metadata = { title: "About Us" };
+export const metadata: Metadata = pageMeta({ title: "About Us", description: "About Little Kingdom Montessori School, Asaripallam, Nagercoil: run by the St. John Foundation trust, with principal Dr. J. R. Jaya Mary and correspondent Dr. J. John Ohilvi.", path: "/about/" });
 
 export default function AboutPage() {
   return (

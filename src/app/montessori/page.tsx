@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { pageMeta } from "@/lib/seo";
+
 import { mariaMontessori, montessori } from "@/lib/content";
 import { PageHero } from "@/components/site/page-hero";
 import { ArchPhoto } from "@/components/site/arch-photo";
@@ -9,7 +11,7 @@ import { TopicNav } from "@/components/site/topic-nav";
 import { CompareToggle } from "@/components/site/compare-toggle";
 import { Cta } from "@/components/site/cta";
 
-export const metadata: Metadata = { title: "Montessori Education" };
+export const metadata: Metadata = pageMeta({ title: "Montessori Education", description: "The Montessori method at Little Kingdom, Nagercoil: purpose, how children learn, sensitive periods, the right age to join and how it differs from other methods.", path: "/montessori/" });
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, "-");
 
