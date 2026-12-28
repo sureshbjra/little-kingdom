@@ -37,7 +37,7 @@ export function HomeHero() {
   return (
     <section ref={ref} className="relative overflow-hidden">
       <div aria-hidden="true" className="animate-drift absolute -left-32 top-24 -z-10 size-96 rounded-full bg-brand-sun/20 blur-3xl" />
-      <div aria-hidden="true" className="absolute right-0 top-0 -z-10 h-full w-1/2 bg-[radial-gradient(circle_at_70%_30%,rgba(31,58,147,0.08),transparent_60%)]" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_85%_25%,rgba(31,58,147,0.08),transparent_55%)]" />
 
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-6 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:pb-24 lg:pt-10">
         <div className="relative z-10">
